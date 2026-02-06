@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acces Oficial la Distribuitor - Wellnexis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
+
+    <!-- Background Image with Blur -->
+    <div class="fixed inset-0 z-[-1]">
+        <div
+            class="absolute inset-0 bg-cover bg-center bg-no-repeat blur-[6px] scale-105 transition-all duration-500 bg-[url('images/wellnexisbg_mobile.png')] md:bg-[url('images/wellnexisbg_desktop.png')]">
+        </div>
+        <!-- Light overlay to ensure text readability -->
+        <div class="absolute inset-0 bg-white/30 backdrop-blur-[2px]"></div>
+    </div>
+
+    <!-- Main Card -->
+    <div
+        class="w-full max-w-[480px] bg-white rounded-xl shadow-2xl overflow-hidden border border-gray-100 relative z-10">
+
+        <!-- Header Banner -->
+        <div class="bg-blue-50 py-3 px-4 flex items-center justify-center space-x-2 border-b border-blue-100">
+            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span class="text-sm font-semibold text-blue-700 uppercase tracking-wide">Site Sigur & Oficial</span>
+        </div>
+
+        <div class="p-6 md:p-8 flex flex-col items-center text-center">
+
+            <!-- Headline -->
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6 leading-tight">
+                Acces Oficial la Distribuitorul <span class="text-blue-600">Wellnexis</span>
+            </h1>
+
+            <!-- Product Image -->
+            <div class="flex items-center justify-center mb-6">
+                <!-- Added max-h constraint to ensure it fits nicely in the card -->
+                <img src="images/wellnexis.png" alt="Wellnexis"
+                    class="max-w-[80%] max-h-64 object-contain drop-shadow-md hover:scale-105 transition-transform duration-300">
+            </div>
+
+            <!-- Compliance Text -->
+            <div class="bg-yellow-50 border border-yellow-100 rounded-lg p-4 mb-8 w-full">
+                <p class="text-gray-700 text-sm leading-relaxed">
+                    <span class="font-bold text-yellow-700 block mb-1">Atenție:</span>
+                    Din cauza cererii promoționale ridicate, trebuie să verificăm disponibilitatea stocului pentru
+                    regiunea dumneavoastră. Vă rugăm să confirmați mai jos.
+                </p>
+            </div>
+
+            <!-- CTA Button (Javascript Triggered) -->
+            <button onclick="verificarDisponibilidade()"
+                class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-6 rounded-lg text-lg uppercase tracking-wider shadow-md transition-all transform hover:scale-[1.02] active:scale-[0.98] animate-pulse relative overflow-hidden group">
+                <span class="relative z-10 flex items-center justify-center">
+                    VERIFICĂ PREȚ ȘI DISPONIBILITATE
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 12h14">
+                        </path>
+                    </svg>
+                </span>
+            </button>
+            <p class="mt-3 text-xs text-gray-500">Procesare sigură și criptată SSL.</p>
+
+        </div>
+
+        <!-- Card Footer (Security Badges) -->
+        <div class="bg-gray-50 py-4 px-6 border-t border-gray-100 flex justify-center space-x-6 grayscale opacity-80">
+            <!-- SSL Icon -->
+            <div class="flex items-center space-x-1">
+                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                    </path>
+                </svg>
+                <span class="text-xs font-semibold text-gray-500">SSL Securizat</span>
+            </div>
+            <!-- Verified Icon -->
+            <div class="flex items-center space-x-1">
+                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                    </path>
+                </svg>
+                <span class="text-xs font-semibold text-gray-500">Achiziție Verificată</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Footer (Legal Links) -->
+    <footer class="mt-8 text-center relative z-10">
+        <ul class="flex flex-wrap justify-center space-x-4 text-xs text-gray-500 font-medium">
+            <!-- Increased contrast for readability over bg -->
+            <li><a href="#" class="hover:text-gray-800 underline">Politica de Confidențialitate</a></li>
+            <li><a href="#" class="hover:text-gray-800 underline">Termeni de Utilizare</a></li>
+            <li><a href="#" class="hover:text-gray-800 underline">Contact</a></li>
+        </ul>
+        <p class="mt-2 text-[10px] text-gray-400">&copy; 2024 Toate drepturile rezervate.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // CONFIGURAÇÃO: URL da Página de Oferta (Black Page)
+        // IMPORTANTE: Sem barra "/" no final
+        const urlOferta = "https://wellnexis.brand-original.shop";
+
+        function verificarDisponibilidade() {
+            const btn = document.querySelector('button');
+
+            // Feedback visual de carregamento (Manteve-se o UX de alta conversão)
+            btn.innerHTML = '<span class="flex items-center justify-center"><svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Se procesează...</span>';
+            btn.classList.remove('animate-pulse');
+            btn.setAttribute('disabled', 'disabled'); // Prevent double clicks
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            // Simulação de processamento (500ms) antes do redirecionamento
+            setTimeout(function () {
+                // Captura os parâmetros da URL atual (Ex: ?gclid=123&utm_source=google)
+                const parametrosAtuais = window.location.search;
+
+                // Monta a URL final combinando destino + parâmetros
+                const urlFinal = urlOferta + parametrosAtuais;
+
+                // Redireciona
+                window.location.href = urlFinal;
+            }, 500);
+        }
+    </script>
+</body>
+
+</html>
